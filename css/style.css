@@ -463,6 +463,57 @@ a {
   margin-bottom: 0.6rem;
 }
 
+/* each typed letter fades in over a few choppy frames (js/typewriter.js) */
+.line__visible .ch {
+  animation: char-in 0.06s steps(2) both;
+}
+
+@keyframes char-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Bullet lists used in the i.c.stars sections.
+   The "*" is drawn here, with the text lined up after it. */
+.bullets {
+  list-style: none;
+  max-width: 70rem;
+}
+
+.bullets > .line {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.bullets > .line::before {
+  content: "*";
+  position: absolute;
+  left: 0.2rem;
+  color: var(--saffron);
+}
+
+/* smaller indented list with dashes (e.g. the job list in Career Planning) */
+.bullets--sub {
+  margin: -0.3rem 0 1rem 1.6rem;
+}
+
+.bullets--sub > .line {
+  margin-bottom: 0.15rem;
+}
+
+.bullets--sub > .line::before {
+  content: "-";
+  color: var(--teal);
+}
+
+/* bullets stay hidden until the typewriter reaches them,
+   so empty "*" markers don't show up ahead of the text */
+.js .bullets > .line:not(.is-shown) {
+  display: none;
+}
+
 /* the blinking cursor shown while text types out */
 .line.is-typing::after {
   content: "_";

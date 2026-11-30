@@ -69,7 +69,9 @@ KV.panels = {
       if (id !== this.showId) return;     // another panel was opened meanwhile
     }
 
-    KV.typewriter.run(lines, { instant });
+    // data-speed="12" on a panel types it faster (ms per letter)
+    const speed = Number(next.dataset.speed) || undefined;
+    KV.typewriter.run(lines, { instant, speed });
   },
 
   // Animates the box from its current size to its new size.

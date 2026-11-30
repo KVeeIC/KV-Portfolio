@@ -10,6 +10,7 @@ KV.typewriter = {
   speed: 22,          // milliseconds per letter (lower is faster)
   isTyping: false,
   runId: 0,           // lets a new run cancel an old one
+  lastBlip: 0,        // time of the last typing sound
   lines: [],
 
   // Splits each line into a hidden full copy (for screen readers)
@@ -31,13 +32,14 @@ KV.typewriter = {
   },
 
   // Types every line in order. Returns a promise that resolves when done.
-  async run(lines, { instant = false } = {}) {
+  // speed: optional ms per letter for this run (panels can set data-speed)
+  async run(lines, { instant = false, speed = this.speed } = {}) {
     const id = ++this.runId;
     this.lines = lines;
     lines.forEach((line) => {
       this.prepare(line);
       line.querySelector(".line__visible").textContent = "";
-      line.classList.remove("is-typing");
+      line.classList.remove("is-typing", "is-shown");
     });
 
     if (instant) {
@@ -45,24 +47,47 @@ KV.typewriter = {
       return;
     }
 
+    // punctuation pauses shrink along with faster speeds
+    const scale = speed / this.speed;
+
     this.isTyping = true;
     for (const line of lines) {
       const visible = line.querySelector(".line__visible");
       const text = line.dataset.full;
-      line.classList.add("is-typing");
+      const scroller = line.closest(".panel__body");
+      line.classList.add("is-typing", "is-shown");
 
-      for (let i = 1; i <= text.length; i++) {
+      for (let i = 0; i < text.length; i++) {
         if (id !== this.runId) return;          // a newer run took over
-        visible.textContent = text.slice(0, i);
-        const char = text[i - 1];
-        if (i % 2 === 0 && char !== " ") KV.audio.type();
+        const char = text[i];
+
+        // each letter is its own span so it can fade in (see .ch in style.css)
+        const letter = document.createElement("span");
+        letter.className = "ch";
+        letter.textContent = char;
+
+        // keep the newest text in view, unless the visitor scrolled up to reread
+        const follow = scroller && this.atBottom(scroller);
+        visible.append(letter);
+        if (follow) scroller.scrollTop = scroller.scrollHeight;
+
+        // typing blip, limited so fast text doesn't turn into a buzz
+        const now = performance.now();
+        if (char !== " " && now - this.lastBlip > 40) {
+          KV.audio.type();
+          this.lastBlip = now;
+        }
         // small pause after punctuation feels more natural
         const pause = ".!?".includes(char) ? 160 : ",".includes(char) ? 80 : 0;
-        await this.wait(this.speed + pause);
+        await this.wait(speed + pause * scale);
       }
       line.classList.remove("is-typing");
     }
     if (id === this.runId) this.isTyping = false;
+  },
+
+  atBottom(el) {
+    return el.scrollTop + el.clientHeight >= el.scrollHeight - 24;
   },
 
   // Stop any typing and empty these lines (used while the box resizes)
@@ -73,7 +98,7 @@ KV.typewriter = {
     lines.forEach((line) => {
       this.prepare(line);
       line.querySelector(".line__visible").textContent = "";
-      line.classList.remove("is-typing");
+      line.classList.remove("is-typing", "is-shown");
     });
   },
 
@@ -84,6 +109,7 @@ KV.typewriter = {
       this.prepare(line);
       line.querySelector(".line__visible").textContent = line.dataset.full;
       line.classList.remove("is-typing");
+      line.classList.add("is-shown");
     });
     this.isTyping = false;
   },

@@ -98,24 +98,7 @@
           </div>
         </div>
 
-        <!-- ---------- PROJECT: KV Website ---------- -->
-        <div class="panel" data-panel="project-kv-website" data-back="projects" data-section="projects">
-          <div class="project">
-            <figure class="project__media">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0b9vOxX4Wy0kuD8BPGQHITY6ZmFU53fV6VF-sctl6kw&s=10"
-                alt="Yellow Woman book cover that Kamouyon did the book report on">
-            </figure>
-            <div class="project__body">
-              <span class="tag">HIGH SCHOOL</span>
-              <h3 class="project__title">KV Website</h3>
-              <p class="line" data-type>* During high school I built a very simple website for a book review. More specifically, a basic website with hardly any proper HTML on a book written by Leslie Marmon Silko called Yellow Woman. In short, the website was whack. Don't bring up that website ever again.</p>
-            </div>
-          </div>
-          <div class="options">
-            <button class="option" type="button" data-soul data-go="projects">* Back</button>
-          </div>
-        </div>
+       
 
         <!-- ---------- PROJECT: placeholder ---------- -->
         <div class="panel" data-panel="project-next" data-back="projects" data-section="projects">
@@ -123,8 +106,8 @@
             <figure class="project__media project__media--empty" aria-hidden="true"></figure>
             <div class="project__body">
               <span class="tag">COMING SOON</span>
-              <h3 class="project__title">Project Title</h3>
-              <p class="line" data-type>* What it does and what you built.</p>
+              <h3 class="project__title">Chorus Studio</h3>
+              <p class="line" data-type>* Python/Javascript DAW for teaching music production as well as coding.</p>
             </div>
           </div>
           <div class="options">
@@ -150,20 +133,29 @@
              i.c.stars SECTIONS
              data-size="large" makes the box grow when one of these opens.
 
+             data-speed="5" types the text faster than the default (22). Lower = faster.
+
              HOW TO ADD YOUR OWN TEXT:
-               - Replace the text inside each <p class="line" data-type> ... </p>
-               - Each <p class="line" data-type> is one typed-out paragraph.
-                 Copy and paste that line to add more paragraphs.
-               - Start lines with "* " to keep the Undertale dialogue look.
+               - Each <li class="line" data-type> ... </li> is one bullet point
+                 that types out letter by letter. Copy that line to add more.
+               - The "*" in front of each bullet is added by the CSS,
+                 so don't type it yourself.
+               - For a smaller indented list (like the job list in Career
+                 Planning) use <ul class="bullets bullets--sub">.
+               - Write & as &amp; so it shows up correctly.
              ===================================================== -->
 
         <!-- ---------- i.c.stars: Leadership ---------- -->
-        <div class="panel" data-panel="icstars-leadership" data-back="icstars" data-section="icstars" data-size="large">
+        <div class="panel" data-panel="icstars-leadership" data-back="icstars" data-section="icstars" data-size="large" data-speed="5">
           <h2 class="panel__title">* i.c.stars <span class="panel__crumb">/</span> LEADERSHIP</h2>
           <div class="panel__body">
-            <!-- EDIT YOUR LEADERSHIP TEXT BELOW -->
-            <p class="line" data-type>* Write about your leadership experience at i.c.stars here.</p>
-            <p class="line" data-type>* Add another paragraph here, or delete this line.</p>
+            <!-- EDIT YOUR LEADERSHIP TEXT BELOW: each <li> is one bullet point -->
+            <ul class="bullets">
+              <li class="line" data-type>Team week during i.c.stars both feels like forever ago yet yesterday. I was at random thrown on a team and took up more of a Mediator role. In retrospect, you can say that with the team I currently work with for our Medline project, that hasn’t changed much. Before i.c.stars I never liked the idea of having to work on a team as I often took up more of an independent approach when solving problems. Admittedly while I often am doing my own thing, throughout these 14 weeks I’ve been fighting to neutralize the idea that working with others is some anomaly and can actually be really fun when working with like minded individuals who all bring different perspectives and ideas to a project.</li>
+              <li class="line" data-type>In i.c.stars every week we go through the process of high tea as a cohort with individuals who visit us hailing from various tech jobs and intriguing backgrounds. Not only have I hosted inviting a former i.c.stars alum to share their story of navigating the intricacies of the forever-changing tech industry, but have received plenty of heaven-sent advice from professionals who recognize the path we walk on as we hope to eventually wind up walking in their shoes. One commonality of golden advice often I hear across the many guests we’ve had throughout the cycle is to not be narrow-minded when it comes to breaching into the world of technology. If in your head you see yourself as a software developer…..coool. But don’t neglect cybersecurity or data science which can share a resemblance in impact.</li>
+              <li class="line" data-type>I struggle immensely with the idea of self-worth and what my future looks like. When working on the Planetary Responsibility workshop, it required plenty of reflection. “What will you bring to the world before you leave it?” Truthfully I’m not sure if what I chose completely aligns with what’s to come in my future if I even live to see it. The responsibility to breakthrough. It’s a responsibility I haven’t heard others in the cycle have a calling to, which leaves me determined to find out its true definition.</li>
+              <li class="line" data-type>It’s i.c.stars tradition to give back to the communities we find ourselves connected to. In my case with four other members from the cycle, we went to the art institute to find art that best represents each member of the cycle as well as some of the staff members who support us. Funny enough, when working on this project something always felt off and no it’s not the giving part of the process. But rather if maybe we could have misrepresented someone. When telling the story of someone else, the consideration as a leader of the responsibilities of speaking through others weighs heavy on those who are aware of how strong our stories shape us.</li>
+            </ul>
           </div>
           <div class="options">
             <button class="option" type="button" data-soul data-go="icstars">* Back</button>
@@ -171,12 +163,15 @@
         </div>
 
         <!-- ---------- i.c.stars: Business ---------- -->
-        <div class="panel" data-panel="icstars-business" data-back="icstars" data-section="icstars" data-size="large">
+        <div class="panel" data-panel="icstars-business" data-back="icstars" data-section="icstars" data-size="large" data-speed="5">
           <h2 class="panel__title">* i.c.stars <span class="panel__crumb">/</span> BUSINESS</h2>
           <div class="panel__body">
-            <!-- EDIT YOUR BUSINESS TEXT BELOW -->
-            <p class="line" data-type>* Write about what you learned about business here.</p>
-            <p class="line" data-type>* Add another paragraph here, or delete this line.</p>
+            <!-- EDIT YOUR BUSINESS TEXT BELOW: each <li> is one bullet point -->
+            <ul class="bullets">
+              <li class="line" data-type>In the third week of i.c.stars we were introduced to the organization that were sponsoring our cycle in the internship and that company turned out to be Medline. A global medical logistics company that issued us a RFP as we needed to solve a business problem in regards to their incident reporting system that manages incidents that occur within their warehouses causing financial downtime. For the first time in my life, I was being introduced to the world of tech consulting. I chose the team that I wanted to work with and we began to pick apart the business problem to build a web application to prevent recurring incidents. My team, Anchor Consulting, all in confusion of what we were even reading on the RFP, took on the approach of having a higher understanding of our client before we even wrote a line of code. Collectively we figured that the best way to build something for a client is to put on the perspective as if we were new hires at Medline having to work through thousands of incidents. My role on the team as the Software Engineer/Technical Architecture Lead was not only being responsible for the integration approach of frontend/backend, database, API, and tracking the progression of test driven development, I was also responsible for best github practices, CRUD functionality, &amp; UX/UI. Although I don’t want to just pat myself on the back as the Medline project was unequivocally brought together through collaborative efforts.</li>
+              <li class="line" data-type>On Anchor Consulting another responsibility I carried was keeping the line connected between the team and our mentors both internal and external. I’m someone who often keeps to himself and doesn't really communicate with others much, so being the one who sets up the meetings, sending the emails discussing progression and expectations, and being in the middle of the crossfire when something goes wrong was an experience shrouded in uncomfortability. However my team insisted that I would be the ideal candidate for handling our clients/mentors directly.</li>
+              <li class="line" data-type>Visiting places like Accenture, Wintrust, or Microsoft opened my eyes further to the idea of how expansive technology is. You likely could find a job you didn’t really see yourself in or didn’t know existed. When going through the walkthrough with Kevin Gates, (the microsoft extraordinaire not the famous rapper) seeing the different instances in which problem solvers can contribute to the various avenues of career pathways was refreshing. Ironically it reminds you that with the technology that exists companies fortune 500 or below will always need those who can turn the tide in producing technical wonders.</li>
+            </ul>
           </div>
           <div class="options">
             <button class="option" type="button" data-soul data-go="icstars">* Back</button>
@@ -184,12 +179,16 @@
         </div>
 
         <!-- ---------- i.c.stars: Technology ---------- -->
-        <div class="panel" data-panel="icstars-technology" data-back="icstars" data-section="icstars" data-size="large">
+        <div class="panel" data-panel="icstars-technology" data-back="icstars" data-section="icstars" data-size="large" data-speed="5">
           <h2 class="panel__title">* i.c.stars <span class="panel__crumb">/</span> TECHNOLOGY</h2>
           <div class="panel__body">
-            <!-- EDIT YOUR TECHNOLOGY TEXT BELOW -->
-            <p class="line" data-type>* Write about the technology and skills you picked up here.</p>
-            <p class="line" data-type>* Add another paragraph here, or delete this line.</p>
+            <!-- EDIT YOUR TECHNOLOGY TEXT BELOW: each <li> is one bullet point -->
+            <ul class="bullets">
+              <li class="line" data-type>Before i.c.stars and my role in our tech consulting journey within the program, I’ve always used github for my own hobbies and needs for other resources, but I’ve never been on the other side writing code and bringing creative ideas to life with the processes of version control and libraries on github. Being able to work with others on the same project yet have full control on how the collaborative flow is handled is something that blew me away when I first heard of how software developers design, build and test their code.</li>
+              <li class="line" data-type>As a person with an extensive gaming background yet I’ve never fully completed developing a game which is likely something I’ll do in the future if I get the chance, I have to look at coding like it's a video game sometimes. Everyone has their own process of learning and sometimes when working on projects and I find myself stuck pulling my hair out on why I don’t understand a concept, video games can often translate well to the logic of programming. Typically whenever I’m in that creative/insightful drought, I’ll often compare things to video game concepts I understand which helps get me through learning a language.</li>
+              <li class="line" data-type>Coming from my old job as an operating engineer, geek week was interesting to me since I was being introduced to  a couple of tools that were familiar to me. Microsoft Excel and using keyboard shortcuts to get around an application is a little something I was already doing in a past life. However when you throw SQL, timed tests, and a one week deadline in the mix, whatever you may think you know is irrelevant to what is needed to be known. Geek week was difficult, learning SQL was difficult, but I think in a weird way I’ll be grateful for Geek Week as the real working world is a reflection of what it takes to thrive in technical battlegrounds.</li>
+              <li class="line" data-type>I’ve slightly gotten faster at typing ever since I’ve joined i.c.stars which isn’t really something to be proud of. I never was a fast typer and I still wouldn’t call myself that now. Earlier in the program, we played a typing speed game with the entire cohort and I believe my typing speed has already surprised 40 WPM. But when you look at others in the tech game, 40 WPM is laughable. Sorry if you got offended, but I’m trying to aim much higher than that some time from now. I stillls mak majur typping eorros from time to time.</li>
+            </ul>
           </div>
           <div class="options">
             <button class="option" type="button" data-soul data-go="icstars">* Back</button>
@@ -197,12 +196,24 @@
         </div>
 
         <!-- ---------- i.c.stars: Career Planning ---------- -->
-        <div class="panel" data-panel="icstars-career" data-back="icstars" data-section="icstars" data-size="large">
+        <div class="panel" data-panel="icstars-career" data-back="icstars" data-section="icstars" data-size="large" data-speed="5">
           <h2 class="panel__title">* i.c.stars <span class="panel__crumb">/</span> CAREER PLANNING</h2>
           <div class="panel__body">
-            <!-- EDIT YOUR CAREER PLANNING TEXT BELOW -->
-            <p class="line" data-type>* Write about your career goals and plans here.</p>
-            <p class="line" data-type>* Add another paragraph here, or delete this line.</p>
+            <!-- EDIT YOUR CAREER PLANNING TEXT BELOW: each <li> is one bullet point -->
+            <ul class="bullets">
+              <li class="line" data-type>I want to venture out in the world of full stack development being there through the entire process as something is built with the user experience in mind as well as what's running behind the curtains to make the user experience happen in the first place. But taking in the lessons from tea guests and professionals in networking spaces, I’ve also taken a small interest in cybersecurity and data analysis, leaning more towards cybersecurity since I think having the skills to build an application and understand the core principles/concepts of security is a goldmine of knowledge to have in the tech industry.</li>
+            </ul>
+            <ul class="bullets bullets--sub">
+              <li class="line" data-type>Software Developer</li>
+              <li class="line" data-type>Cybersecurity Engineer/Penetration Test</li>
+              <li class="line" data-type>Quality Assurance Tester</li>
+              <li class="line" data-type>Data Analyst</li>
+            </ul>
+            <ul class="bullets">
+              <li class="line" data-type>These jobs I believe are the bridges to cross for people like me who want to be the driving force in bringing a creative vision to life, or a major contributor to maintaining it.</li>
+              <li class="line" data-type>It would be nice for me to have my own entertainment company giving jobs to talented people in underrepresented areas in my communities  bringing them closer to technology through different avenues of interests. That would require me to do a lot of homework on developing an entrepreneurial mindset and what success would look like in such a role.</li>
+              <li class="line" data-type>Recently with a former i.c.stars alum working professionally, she gave me the run down on what a story-driven and ATS friendly resume would look like. In i.c.stars once you become a resident the battle now becomes how can I land my first professional tech job and continue developing various disciplines in tech. She gave her story of the frustrations and success of eventually landing the job that kickstarted her career and told me that oftentimes don’t be so gung-ho on associating yourself with a specific role. Sometimes the job that you may want doesn’t correspond with the title you see yourself wearing.</li>
+            </ul>
           </div>
           <div class="options">
             <button class="option" type="button" data-soul data-go="icstars">* Back</button>
@@ -210,12 +221,14 @@
         </div>
 
         <!-- ---------- i.c.stars: Wellness ---------- -->
-        <div class="panel" data-panel="icstars-wellness" data-back="icstars" data-section="icstars" data-size="large">
+        <div class="panel" data-panel="icstars-wellness" data-back="icstars" data-section="icstars" data-size="large" data-speed="5">
           <h2 class="panel__title">* i.c.stars <span class="panel__crumb">/</span> WELLNESS</h2>
           <div class="panel__body">
-            <!-- EDIT YOUR WELLNESS TEXT BELOW -->
-            <p class="line" data-type>* Write about wellness and how you take care of yourself here.</p>
-            <p class="line" data-type>* Add another paragraph here, or delete this line.</p>
+            <!-- EDIT YOUR WELLNESS TEXT BELOW: each <li> is one bullet point -->
+            <ul class="bullets">
+              <li class="line" data-type>For whenever I need to decompress and reset my mind, I tend to either go for a walk or take a break and listen to asmr. I don't meditate, but I do find that these two things are the closet thing I'll have of garnering a small fraction of mental prosperity.</li>
+              <li class="line" data-type></li>
+            </ul>
           </div>
           <div class="options">
             <button class="option" type="button" data-soul data-go="icstars">* Back</button>
